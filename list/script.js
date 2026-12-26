@@ -123,10 +123,12 @@ verified by <b>${inputlevel["verifier"]}</b>`
 
   if (Object.keys(records).length > 0) {
     for (const key in records) {
-      const userdiv = document.createElement("div");
+      const usertext = document.createElement("a");
       const percdiv = document.createElement("div");
-      userdiv.className = "recuser";
-      userdiv.textContent = key
+      usertext.className = "recuser inline-link";
+      usertext.textContent = key
+      usertext.href = "/list/leaderboard/?" + key
+      usertext.style.cssText = "text-decoration: none; font-weight: 600;"
       percdiv.className = "recperc";
       percdiv.textContent = records[key][0] + "%"
 
@@ -138,7 +140,7 @@ verified by <b>${inputlevel["verifier"]}</b>`
       switch (records[key][2]) {
         case "yt": // YouTube
           // Example: "0ET_fARhNeQ"
-          href = "https://youtube.com/watch?v=" + link
+          href = "https://youtu.be/" + link
           break
 
         case "catbox": // Catbox
@@ -178,7 +180,7 @@ verified by <b>${inputlevel["verifier"]}</b>`
 
       const recdiv = document.createElement("div");
 
-      recdiv.appendChild(userdiv);
+      recdiv.appendChild(usertext);
       recdiv.appendChild(percdiv);
       recdiv.appendChild(vid)
       recdiv.className = "item record";
